@@ -38,13 +38,23 @@ function planActions(plan, signedIn) {
   return '<span class="muted">Full</span>';
 }
 
+function dateBadge(value) {
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return '<div class="wp-date wp-date-tbd"><span>TBD</span></div>';
+  const month = date.toLocaleString(undefined, { month: 'short' });
+  return `<div class="wp-date"><span class="wp-month">${e(month)}</span><span class="wp-day">${date.getDate()}</span></div>`;
+}
+
 function planHtml(plans, { signedIn }) {
   const cards = plans.map(plan => `<article class="plan-card${plan.past ? ' past' : ''}">
+      <div class="plan-top">${dateBadge(plan.when)}
+      <div class="plan-info">
       <header><strong>${e(formatWhen(plan.when))}</strong><span class="plan-mode">${e(MODE_LABEL[plan.mode] || plan.mode)}</span></header>
       <p class="plan-place">${e(plan.place)}</p>
       <p class="muted">Hosted by ${e(plan.host)} · ${plan.going} of ${plan.maxPeople} going${plan.spotsLeft === 0 && !plan.past ? ' · full' : ''}${plan.past ? ' · already started' : ''}</p>
       ${plan.attendees.length ? `<p class="plan-people">${plan.attendees.map(name => e(name)).join(', ')}</p>` : ''}
       ${plan.note ? `<p>${e(plan.note)}</p>` : ''}
+      </div></div>
       <div class="plan-actions">${planActions(plan, signedIn)}</div>
     </article>`).join('');
   const form = signedIn
@@ -56,8 +66,9 @@ function planHtml(plans, { signedIn }) {
         <label class="wide">Note<textarea name="note" maxlength="500" placeholder="Popcorn on me, bring snacks…"></textarea></label>
         <button class="button primary" type="submit">Make a plan</button>
       </form>`
-    : `<p class="muted">Sign in to plan a watch together.</p>`;
-  return `<div class="community-panel"><h3>Watch together</h3>${form}${cards || '<p class="muted">No plans yet. Suggest a time and see who is in.</p>'}</div>`;
+    : `<div class="wp-empty"><p>Sign in to plan a watch party with friends.</p></div>`;
+  const head = `<div class="wp-head"><span class="wp-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9.5v5l4-2.5z"/></svg></span><div><h3>Watch together</h3><p class="muted">Pick a night and invite people.</p></div></div>`;
+  return `<div class="community-panel wp-panel">${head}${form}${cards || '<p class="muted wp-none">No plans yet. Suggest a time and see who is in.</p>'}</div>`;
 }
 
 /**
