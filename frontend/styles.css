@@ -152,3 +152,37 @@ main:focus-visible{outline:none}.detail-layout>*,.review-layout>*,.account-grid>
 /* Sign-in button: white outlined user icon. */
 .nav-account .account-icon{display:inline-flex;color:#fff}
 .nav-account .account-icon svg{width:18px;height:18px;display:block}
+
+/* Compact header on phones: logo and actions share one row, navigation is one swipeable row. */
+@media (max-width:680px){
+  .nav-wrap{min-height:0;padding-top:10px;padding-bottom:0;gap:6px 10px;flex-wrap:wrap}
+  .nav-wrap>.brand{font-size:19px;gap:8px;min-width:0}
+  .nav-actions{gap:6px;margin-left:auto;min-width:0}
+  .nav-actions .nav-language .dropdown{width:96px}
+  .nav-actions .nav-language .dropdown-button{padding:8px 11px;gap:6px}
+  .nav-center{padding-top:0;gap:0;min-width:0}
+  .desktop-nav{display:flex;flex-wrap:nowrap;justify-content:space-between;gap:0 12px;width:100%;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;text-align:left}
+  .desktop-nav::-webkit-scrollbar{display:none}
+  .desktop-nav a{font-size:13.5px;padding:11px 0 13px;flex:0 0 auto}
+  .desktop-nav a[aria-current=page]:after{bottom:5px}
+  .dropdown-list{max-width:calc(100vw - 40px)}
+  .dropdown-list li{white-space:normal}
+}
+/* Narrow phones: the account button becomes an icon; its label stays available to screen readers. */
+@media (max-width:480px){
+  .nav-account{width:38px;height:38px;padding:0;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;flex-shrink:0}
+  #account-label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+}
+@media (max-width:350px){
+  .nav-wrap>.brand>span{display:none}
+  .desktop-nav{gap:0 8px}
+  .desktop-nav a{font-size:12px}
+}
+/* Short screens (phones held sideways): let the header scroll away instead of covering the page. */
+@media (max-height:520px) and (max-width:1100px){
+  .site-header{position:static}
+}
+/* Touch screens: 16px form text stops iOS Safari from zooming the page when a field is focused. */
+@media (max-width:760px){
+  #auth-form input,.community-form input,.community-form textarea,.review-editor textarea,.review-editor select,.phone-auth-panel input,.filters input,.filters select{font-size:16px}
+}
